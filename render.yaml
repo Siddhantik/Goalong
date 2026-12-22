@@ -1,0 +1,30 @@
+# Review plan pricing before approving this Blueprint.
+services:
+  - type: web
+    name: goalong
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: DATABASE_URL
+        fromDatabase:
+          name: goalong-db
+          property: connectionString
+      - key: GOALONG_DEMO
+        value: "0"
+      - key: GOALONG_HTTPS
+        value: "1"
+      - key: GOALONG_ADMIN_EMAIL
+        sync: false
+      - key: GOALONG_ADMIN_PASSWORD
+        sync: false
+databases:
+  - name: goalong-db
+    databaseName: goalong
+    user: goalong
+    plan: basic-256mb
+    ipAllowList: []
